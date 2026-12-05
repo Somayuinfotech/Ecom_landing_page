@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-script: "Caveat", cursive, sans-serif;
+
+  --color-brand-dark: #0F172A;
+  --color-brand-gold: #B8741A;
+  --color-brand-gold-light: #D9A441;
+  --color-brand-ivory: #FBF8F3;
+  --color-brand-lavender: #F5F3FF;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #A8682A 0%, #C9914D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FBF8F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #E2D9CC;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C4B5A0;
+}
+
+/* Hide scrollbar on horizontal card carousels */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Slowly scrolls a full-page screenshot inside a device frame (parent needs container-type: size). */
+@keyframes screen-scroll {
+  0%, 8% { transform: translateY(0); }
+  48%, 56% { transform: translateY(calc(-100% + 100cqh)); }
+  96%, 100% { transform: translateY(0); }
+}
+.animate-screen-scroll {
+  animation: screen-scroll 26s ease-in-out infinite;
+}
+
+/* Headline words rise into place on load. Pure CSS, so the text is in the HTML and readable without JS. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(0.55em) rotateX(-60deg); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.animate-rise {
+  display: inline-block;
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* The same rise for whole blocks (paragraphs, button rows), which must keep their own display. */
+.animate-rise-block {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Homepage hero: the warm light grows behind the dust as it forms. */
+@keyframes hero-bloom {
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: none; }
+}
+.animate-hero-bloom {
+  animation: hero-bloom 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+/* Hand-drawn underline: give the path pathLength="1". */
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+.animate-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 1s ease-in-out 0.9s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-rise-block,
+  .animate-hero-bloom,
+  .animate-draw,
+  .animate-screen-scroll {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
